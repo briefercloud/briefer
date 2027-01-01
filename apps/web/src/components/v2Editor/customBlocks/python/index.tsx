@@ -189,12 +189,12 @@ function PythonBlock(props: Props) {
   const statusIsDisabled = isExecutionStatusLoading(status)
 
   const onToggleEditWithAIPromptOpen = useCallback(() => {
-    if (!hasOaiKey) {
+    if (!props.isEditable || props.isPublicMode || !hasOaiKey) {
       return
     }
 
     togglePythonEditWithAIPromptOpen(props.block)
-  }, [props.block, hasOaiKey])
+  }, [props.block, props.isEditable, props.isPublicMode, hasOaiKey])
 
   const [
     { data: components },
@@ -577,7 +577,9 @@ function PythonBlock(props: Props) {
               onAccept={onAcceptAISuggestion}
               onReject={onRejectAISuggestion}
             />
-            {isPythonBlockEditWithAIPromptOpen(props.block) ? (
+            {isPythonBlockEditWithAIPromptOpen(props.block) &&
+            !props.isPublicMode &&
+            props.isEditable ? (
               <EditWithAIForm
                 loading={isAIEditing}
                 disabled={isAIEditing || aiSuggestions !== null}

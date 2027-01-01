@@ -265,12 +265,12 @@ function SQLBlock(props: Props) {
   })()
 
   const onToggleEditWithAIPromptOpen = useCallback(() => {
-    if (!hasOaiKey) {
+    if (!props.isEditable || props.isPublicMode || !hasOaiKey) {
       return
     }
 
     toggleSQLEditWithAIPromptOpen(props.block)
-  }, [props.block, hasOaiKey])
+  }, [props.block, props.isEditable, props.isPublicMode, hasOaiKey])
 
   const dataSource = useMemo(
     () => props.dataSources.find((d) => d.config.data.id === dataSourceId),
@@ -957,7 +957,8 @@ function SQLBlock(props: Props) {
                 onReject={onRejectAISuggestion}
               />
               {isSQLBlockEditWithAIPromptOpen(props.block) &&
-              !props.isPublicMode ? (
+              !props.isPublicMode &&
+              props.isEditable ? (
                 <EditWithAIForm
                   loading={isAIEditing}
                   disabled={isAIEditing || aiSuggestions !== null}
